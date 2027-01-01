@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
+<title>Usta.kg — Найди своего мастера</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
+header{background:#102a56;color:white;padding:22px 18px}
+.logo{font-size:28px;font-weight:bold}
+header p{margin:8px 0 0;color:#d5e6ff}
+main{max-width:650px;margin:auto;padding:18px}
+h2{font-size:21px}
+.card{background:white;padding:18px;border-radius:15px;margin:14px 0;box-shadow:0 3px 14px #17243a12}
+button{width:100%;border:0;border-radius:10px;padding:15px;margin:6px 0;background:#1769e0;color:white;font-size:16px;font-weight:bold}
+button.secondary{background:#e7effb;color:#123568}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccd5e2;border-radius:9px;font-size:16px;background:white}
+label{font-weight:bold;font-size:14px}
+.category{display:inline-block;background:#eaf2ff;color:#174b91;padding:10px 12px;border-radius:9px;margin:4px;font-size:14px}
+footer{text-align:center;padding:25px;color:#65748b;font-size:13px}
+#message{padding:10px;color:#176b38;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🔧 Usta.kg</div>
+<p>Найдите проверенного мастера в Бишкеке</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Добро пожаловать!</h2>
+<p>Ремонт, сантехника, электрика и другие услуги — в одном приложении.</p>
+<button onclick="showOrder()">Заказать мастера</button>
+<button class="secondary" onclick="showMasters()">Найти мастера</button>
+<button class="secondary" onclick="showMasterForm()">Стать мастером</button>
+</section>
+
+<section class="card">
+<h2>Наши услуги</h2>
+<div class="category">🚰 Сантехника</div>
+<div class="category">⚡ Электрика</div>
+<div class="category">🔥 Отопление</div>
+<div class="category">🔨 Ремонт</div>
+<div class="category">🧰 Мастер на час</div>
+<div class="category">🚿 Установка оборудования</div>
+</section>
+
+<section class="card" id="content">
+<h2>Как это работает?</h2>
+<p>1. Выберите нужную услугу.</p>
+<p>2. Оставьте заявку.</p>
+<p>3. Мастер или диспетчер свяжется с вами.</p>
+</section>
+
+<div id="message"></div>
+</main>
+
+<footer>Usta.kg © 2027<br>Сервис поиска мастеров</footer>
+
+<script>
+const content=document.getElementById('content');
+const message=document.getElementById('message');
+
+function showOrder(){
+content.innerHTML=`
+<h2>Заказать мастера</h2>
+<form id="orderForm">
+<label>Ваше имя</label>
+<input name="name" required placeholder="Введите имя">
+<label>Телефон</label>
+<input name="phone" required type="tel" placeholder="+996">
+<label>Выберите услугу</label>
+<select name="service" required>
+<option value="">Выберите услугу</option>
+<option>Сантехника</option>
+<option>Электрика</option>
+<option>Отопление</option>
+<option>Ремонт</option>
+<option>Мастер на час</option>
+</select>
+<label>Адрес</label>
+<input name="address" required placeholder="Ваш адрес">
+<label>Опишите проблему</label>
+<textarea name="description" rows="3" placeholder="Что нужно сделать?"></textarea>
+<button type="submit">Отправить заявку</button>
+</form>`;
+document.getElementById('orderForm').onsubmit=function(e){
+e.preventDefault();
+const data=Object.fromEntries(new FormData(this).entries());
+let orders=JSON.parse(localStorage.getItem('ustaOrders')||'[]');
+data.date=new Date().toLocaleString('ru-RU');
+data.status='Новая заявка';
+orders.push(data);
+localStorage.setItem('ustaOrders',JSON.stringify(orders));
+message.textContent='Заявка сохранена на этом устройстве!';
+this.reset();
+};
+}
+
+function showMasters(){
+content.innerHTML=`
+<h2>Поиск мастера</h2>
+<p>Скоро здесь появится каталог мастеров с профилями, рейтингами и отзывами.</p>
+<p>Пока вы можете отправить заявку диспетчеру.</p>
+<button onclick="showOrder()">Оставить заявку</button>`;
+}
+
+function showMasterForm(){
+content.innerHTML=`
+<h2>Стать мастером</h2>
+<form id="masterForm">
+<label>Ваше имя</label>
+<input required placeholder="Введите имя">
+<label>Телефон</label>
+<input required type="tel" placeholder="+996">
+<label>Специализация</label>
+<select required>
+<option value="">Выберите специализацию</option>
+<option>Сантехник</option>
+<option>Электрик</option>
+<option>Мастер по отоплению</option>
+<option>Мастер по ремонту</option>
+</select>
+<button type="submit">Отправить анкету</button>
+</form>`;
+document.getElementById('masterForm').onsubmit=function(e){
+e.preventDefault();
+message.textContent='Анкета заполнена. Подключение регистрации мастеров будет добавлено позже.';
+this.reset();
+};
+}
+</script>
+</body>
+</html>
